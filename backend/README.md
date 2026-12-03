@@ -1,7 +1,7 @@
 # gscope backend
 
-A jetson_stats-style metrics server built on [libhttp](../../libhttp) and
-[librpc](../../librpc): samples CPU/GPU/memory/temperature on a background
+A jetson_stats-style metrics server built on [libhttp](../deps/libhttp) and
+[librpc](../deps/librpc): samples CPU/GPU/memory/temperature on a background
 thread and streams them to the dashboards as librpc calls (binary libbufs
 messages) on one WebSocket route.
 
@@ -123,10 +123,10 @@ restarts the service, so it doubles as the upgrade path.
 
 ## Wire protocol
 
-The metrics travel as [librpc](../../librpc) calls on the WebSocket route `/rpc`: one service, `Monitor`, whose
+The metrics travel as [librpc](../deps/librpc) calls on the WebSocket route `/rpc`: one service, `Monitor`, whose
 schema is [include/gscope/wire/monitor.bufs](include/gscope/wire/monitor.bufs). `rpcc` writes the C++ server stub
 (at build time, `rpc_generate` in `CMakeLists.txt`) and the dashboard's TypeScript client
-(`frontend/scripts/vendor-librpc.mjs`). Messages are [libbufs](../../libbufs): binary, no field names, read in
+(`frontend/scripts/vendor-librpc.mjs`). Messages are [libbufs](../deps/libbufs): binary, no field names, read in
 place.
 
 ```

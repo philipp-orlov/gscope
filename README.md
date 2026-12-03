@@ -2,8 +2,8 @@
 
 A [jetson_stats](https://github.com/rbonghi/jetson_stats)-style system
 monitor with a web UI instead of a terminal one: a C++ backend (built on
-[libhttp](../libhttp) and [librpc](../librpc)) samples CPU/GPU/memory/temperature
-and streams updates as librpc calls (binary [libbufs](../libbufs) messages) over
+[libhttp](deps/libhttp) and [librpc](deps/librpc)) samples CPU/GPU/memory/temperature
+and streams updates as librpc calls (binary [libbufs](deps/libbufs) messages) over
 one WebSocket; an Angular + Angular Material frontend renders them as a live
 dashboard.
 

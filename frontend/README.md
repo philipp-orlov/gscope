@@ -1,7 +1,7 @@
 # gscope frontend
 
 An Angular + Angular Material dashboard for [../backend](../backend). Live
-data from one [librpc](../../librpc) call, `Monitor.Watch`, on the WebSocket
+data from one [librpc](../deps/librpc) call, `Monitor.Watch`, on the WebSocket
 route `/rpc`; no polling, no JSON.
 
 ## Setup
