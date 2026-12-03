@@ -1,0 +1,12 @@
+[submodule "deps/libhttp"]
+	path = deps/libhttp
+	url = ../libhttp
+[submodule "deps/libcore"]
+	path = deps/libcore
+	url = ../libcore
+[submodule "deps/librpc"]
+	path = deps/librpc
+	url = ../librpc
+[submodule "deps/libbufs"]
+	path = deps/libbufs
+	url = ../libbufs

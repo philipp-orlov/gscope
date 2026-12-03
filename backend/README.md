@@ -7,10 +7,11 @@ messages) on one WebSocket route.
 
 ## Building
 
-Built from the top-level `gscope` CMake project, which adds sibling `../libhttp`,
-`../libcore` and `../librpc` checkouts (librpc brings `../libbufs`;
-`-DGSCOPE_LIBHTTP_DIR=...`, `-DGSCOPE_LIBCORE_DIR=...`, `-DGSCOPE_LIBRPC_DIR=...`
-to point elsewhere) unless their targets already exist:
+Built from the top-level `gscope` CMake project, which adds libhttp, libcore,
+librpc and libbufs from the git submodules in `deps/` (run
+`git submodule update --init`; `-DGSCOPE_LIBHTTP_DIR=...`,
+`-DGSCOPE_LIBCORE_DIR=...`, `-DGSCOPE_LIBRPC_DIR=...`, `-DRPC_BUFS_DIR=...` to
+point elsewhere) unless their targets already exist:
 
 ```sh
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release

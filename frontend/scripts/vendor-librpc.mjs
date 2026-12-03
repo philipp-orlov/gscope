@@ -3,7 +3,7 @@
 // (rpcc --ts) into src/app/core/wire, and a copy of librpc's TypeScript runtime (with the libbufs reader and builder
 // it re-exports) into src/app/core/librpc. The same scheme as libsql's tools/sql/ui/scripts/vendor-librpc.mjs.
 //   node scripts/vendor-librpc.mjs path/to/rpcc [--check] [--librpc DIR] [--libbufs DIR]
-// --librpc and --libbufs: the checkouts whose ts/src runtimes are copied; sibling checkouts of gscope by default.
+// --librpc and --libbufs: the checkouts whose ts/src runtimes are copied; the submodules in gscope's deps/ by default.
 // With --check nothing is written: it exits 1 if the committed files differ (the ctest gscope_frontend_wire_up_to_date).
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -24,8 +24,8 @@ if (!rpcc) {
   process.exit(2);
 }
 const schema = path.join(gscope, 'backend/include/gscope/wire/monitor.bufs');
-const runtime = path.join(option('--librpc', path.join(gscope, '../librpc')), 'ts/src');
-const bufsRuntime = path.join(option('--libbufs', path.join(gscope, '../libbufs')), 'ts/src');
+const runtime = path.join(option('--librpc', path.join(gscope, 'deps/librpc')), 'ts/src');
+const bufsRuntime = path.join(option('--libbufs', path.join(gscope, 'deps/libbufs')), 'ts/src');
 const out = check ? fs.mkdtempSync(path.join(os.tmpdir(), 'gscope-wire-')) : path.join(frontend, 'src/app/core');
 fs.mkdirSync(path.join(out, 'wire'), { recursive: true });
 fs.mkdirSync(path.join(out, 'librpc'), { recursive: true });

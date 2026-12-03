@@ -19,6 +19,7 @@ Two processes, one proxying to the other:
 
 ```sh
 # Terminal 1 -- the backend, on 8081
+git submodule update --init   # once: libcore, libhttp, librpc, libbufs in deps/
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build --target gscope-daemon
 ./build/backend/gscope-daemon --port 8081
 
